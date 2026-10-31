@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dbt-lineage-mcp"
+version = "0.1.0"
+description = "MCP server that answers model search, table lineage and column lineage questions about any dbt project."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "mcp>=2,<3",
+    "sqlglot>=25",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+dbt-lineage-mcp = "dbt_lineage_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dbt_lineage_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
